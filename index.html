@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>The Adventures of Billy</title>
 <style>
-html,body{margin:0;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+html,body{margin:0;height:100%;touch-action:none;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 canvas{image-rendering:pixelated;image-rendering:crisp-edges;width:min(100vw,calc(100vh*5/3));width:min(100vw,calc(100dvh*5/3));aspect-ratio:320/192;background:#000}
 *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 /* touch controls (phones and tablets only) */
@@ -1144,6 +1144,28 @@ cv.addEventListener('pointerdown',e=>{
   else if(state!=='dying') enterPressed=true;
 });
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+
+// ---------- screen fitting (phones rotate!) ----------
+// Size the canvas from the real visible area in pixels (not vw/vh), re-done after every rotation/resize, and undo any
+// accidental zoom (iPhone Safari can zoom the page when rotating or when two thumbs touch at once).
+function fitScreen(){
+  const vv=window.visualViewport, w=Math.floor(vv?vv.width:innerWidth), h=Math.floor(vv?vv.height:innerHeight);
+  const cw=Math.floor(Math.min(w,h*5/3)); cv.style.width=cw+'px'; cv.style.height=Math.floor(cw*0.6)+'px';
+}
+let zoomResetting=false;
+function resetZoom(){
+  const m=document.querySelector('meta[name=viewport]'); if(!m||zoomResetting) return; zoomResetting=true;
+  const base=m.getAttribute('content');
+  m.setAttribute('content','width=device-width,initial-scale=1.01,minimum-scale=1.01,maximum-scale=1.01,user-scalable=no,viewport-fit=cover');
+  setTimeout(()=>{ m.setAttribute('content',base); setTimeout(()=>{ zoomResetting=false; fitScreen(); },150); },120);
+}
+function refit(){ fitScreen(); for(const d of [150,400,900]) setTimeout(()=>{ fitScreen(); const vv=window.visualViewport; if(vv&&vv.scale>1.02) resetZoom(); },d); }
+addEventListener('resize',refit); addEventListener('orientationchange',refit);
+if(window.visualViewport){ visualViewport.addEventListener('resize',fitScreen); }
+for(const ev of ['gesturestart','gesturechange','gestureend']) document.addEventListener(ev,e=>e.preventDefault());
+setInterval(()=>{ const vv=window.visualViewport; if(vv&&vv.scale>1.05) resetZoom(); },1000);
+fitScreen();
 
 // ---------- main loop (fixed 60 Hz) ----------
 let last=performance.now(), acc=0;
