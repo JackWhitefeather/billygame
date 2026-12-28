@@ -1304,7 +1304,7 @@ const R3_IN=[
  {w:'K',t:"Billy. Two men, one chair, and a smell I can only call 'clinical'."},
  {w:'B',t:"It's Dr. Yocm and Mr. Yttocs! The whole crew's here!"},
  {w:'Y',t:"Damn it, Yttocs! I'm a proctologist, not a brain surgeon!"},
- {w:'T',t:"Ah need tae call Hims fer a reorder! Ah've gien her e'erythin' Ah've got, an' Ah've got nae mair!"},
+ {w:'T',t:"Ah need tae call the Male Enhancement Store fer a reorder! Ah've gien her e'erythin' Ah've got, an' Ah've got nae mair!"},
  {w:'O',t:"Captain, they're the ones we heard through the walls."},
  {w:'C',t:"Billy, hurry. I cannot take much more of this."},
  {w:'P',t:"It is indeed illogical that you would want to save us."},
@@ -1320,7 +1320,7 @@ const R3_OUT=[
 ];
 const rLines=()=>{ const k=RS.k, i=state==='rdlg_in'; return k===3?(i?R3_IN:R3_OUT):k===2?(i?R2_IN:R2_OUT):(i?R1_IN:R1_OUT); };
 const SPOK_SAYS=["Live long and prosper.","It is indeed illogical that you would want to save us."];
-const YTT_SAYS=["Ah need tae call Hims fer a reorder! Ah've gien her e'erythin' Ah've got!","Ah've got nae mair, Doctor!"];
+const YTT_SAYS=["Ah need tae call the Male Enhancement Store fer a reorder! Ah've gien her e'erythin' Ah've got!","Ah've got nae mair, Doctor!"];
 const YOC_SAYS=["Damn it, Yttocs! I'm a proctologist, not a brain surgeon!","I'm a doctor, not an engineer!"];
 const OHURA_SAYS=["Captain, your SHIRT.","Watch the drones, Billy!","He is always like this.","Mr. Kcops, faster!"];
 function rescueRoom(k){ const R=build(20,12,k===3?'Engineering':k===2?'The Brig':'The Neighborhood',ROOM_THEMES[k]); R.rescue=true; R.start=[k>=2?4:1,10]; R.ground(0,19); R.block(0,0,20,1); return R; }
@@ -1695,7 +1695,7 @@ function updateAmbush(){
 // faint voices drifting through the Sky Fortress (level 3)
 const FAINT=[
  {t:"Damn it, Yttocs! I'm a proctologist, not a brain surgeon!"},
- {t:"Ah need tae call Hims fer a reorder! Ah've gien her e'erythin' Ah've got, an' Ah've got nae mair!"}
+ {t:"Ah need tae call the Male Enhancement Store fer a reorder! Ah've gien her e'erythin' Ah've got, an' Ah've got nae mair!"}
 ];
 let faint=null, faintT=420, faintI=0;
 function updateFaint(){
