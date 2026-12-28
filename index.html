@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>The Adventures of Billy</title>
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;touch-action:none;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 canvas{image-rendering:pixelated;image-rendering:crisp-edges;width:min(100vw,calc(100vh*5/3));width:min(100vw,calc(100dvh*5/3));aspect-ratio:320/192;background:#000}
 *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -1150,7 +1151,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator
 // Size the canvas from the real visible area in pixels (not vw/vh), re-done after every rotation/resize, and undo any
 // accidental zoom (iPhone Safari can zoom the page when rotating or when two thumbs touch at once).
 function fitScreen(){
-  const vv=window.visualViewport, w=Math.floor(vv?vv.width:innerWidth), h=Math.floor(vv?vv.height:innerHeight);
+  // Layout viewport = the box the fixed touch buttons are placed in, and it does not change when the page is pinch-zoomed.
+  // Sizing the canvas from the SAME box keeps picture and buttons consistent even if Safari zooms.
+  const de=document.documentElement, w=Math.floor(de.clientWidth||innerWidth), h=Math.floor(de.clientHeight||innerHeight);
   const cw=Math.floor(Math.min(w,h*5/3)); cv.style.width=cw+'px'; cv.style.height=Math.floor(cw*0.6)+'px';
 }
 let zoomResetting=false;
@@ -1158,14 +1161,39 @@ function resetZoom(){
   const m=document.querySelector('meta[name=viewport]'); if(!m||zoomResetting) return; zoomResetting=true;
   const base=m.getAttribute('content');
   m.setAttribute('content','width=device-width,initial-scale=1.01,minimum-scale=1.01,maximum-scale=1.01,user-scalable=no,viewport-fit=cover');
-  setTimeout(()=>{ m.setAttribute('content',base); setTimeout(()=>{ zoomResetting=false; fitScreen(); },150); },120);
+  setTimeout(()=>{ m.setAttribute('content',base); setTimeout(()=>{ zoomResetting=false; scrollTo(0,0); fitScreen(); },150); },120);
 }
 function refit(){ fitScreen(); for(const d of [150,400,900]) setTimeout(()=>{ fitScreen(); const vv=window.visualViewport; if(vv&&vv.scale>1.02) resetZoom(); },d); }
 addEventListener('resize',refit); addEventListener('orientationchange',refit);
 if(window.visualViewport){ visualViewport.addEventListener('resize',fitScreen); }
 for(const ev of ['gesturestart','gesturechange','gestureend']) document.addEventListener(ev,e=>e.preventDefault());
-setInterval(()=>{ const vv=window.visualViewport; if(vv&&vv.scale>1.05) resetZoom(); },1000);
+// If the page is still zoomed after automatic resets (iOS sometimes ignores them), offer a big "fix" button: a reload re-applies 1:1 scale.
+let zoomTries=0; const zfix=document.createElement('button');
+zfix.textContent='Screen zoomed in - tap here to fix'; zfix.hidden=true;
+zfix.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:100;padding:14px 20px;font:bold 16px "Courier New",monospace;color:#000;background:#ffd84a;border:3px solid #fff;border-radius:12px';
+zfix.addEventListener('click',()=>location.reload()); document.body.appendChild(zfix);
+setInterval(()=>{ const vv=window.visualViewport; const z=vv&&vv.scale>1.05;
+  if(z){ zoomTries++; if(zoomTries<=3) resetZoom(); else zfix.hidden=false; } else { zoomTries=0; zfix.hidden=true; } },1000);
 fitScreen();
+
+
+// Block double-tap zoom and two-finger pinch (iOS Safari ignores user-scalable=no).
+let lastTouchEnd=0;
+document.addEventListener('touchend',e=>{ const n=Date.now(); if(n-lastTouchEnd<350) e.preventDefault(); lastTouchEnd=n; },{passive:false});
+document.addEventListener('touchstart',e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
+
+// Add ?debug to the address to show what the phone reports (for diagnosing screen-fit problems).
+if(/[?&]debug\b/.test(location.search)){
+  const d=document.createElement('pre');
+  d.style.cssText='position:fixed;left:4px;top:4px;margin:0;padding:4px 6px;background:rgba(0,0,0,.75);color:#0f0;font:11px/1.25 monospace;z-index:99;pointer-events:none;white-space:pre';
+  document.body.appendChild(d);
+  setInterval(()=>{ const vv=window.visualViewport, r=cv.getBoundingClientRect(), de=document.documentElement;
+    d.textContent=['inner '+innerWidth+'x'+innerHeight,'client '+de.clientWidth+'x'+de.clientHeight,
+      'visual '+(vv?Math.round(vv.width)+'x'+Math.round(vv.height)+' scale '+vv.scale.toFixed(2)+' off '+Math.round(vv.offsetLeft)+','+Math.round(vv.offsetTop):'n/a'),
+      'canvas '+Math.round(r.width)+'x'+Math.round(r.height)+' at '+Math.round(r.left)+','+Math.round(r.top),
+      'dpr '+devicePixelRatio+' orient '+(innerWidth>innerHeight?'land':'port')+' state '+state].join('\n'); },400);
+}
 
 // ---------- main loop (fixed 60 Hz) ----------
 let last=performance.now(), acc=0;
