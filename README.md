@@ -38,9 +38,20 @@ Every track is synthesized in the browser (no audio files): a theme for the titl
 3 levels. Gems = 100 pts, extra life every 2000 pts. Spikes, pits and aliens cost a life.
 
 ## Enemies
-- **Norg the Reptilian** (crested green head, big faceted eyes, toothy jaw, tan tunic): patrol the ground and turn at edges.
+- **Nrog the Reptilian** (crested green head, big faceted eyes, toothy jaw, tan tunic): patrol the ground and turn at edges.
 - **Grey aliens** (big head, black eyes): hop toward you.
 - **Tall Nordics** (pale, long blond hair): hover and drift back and forth. They take **two shots**: the first stuns them (they phase in and out of this dimension and can't hurt you); the second makes their hair fall out and shrinks them to flea size. The flea buzzes around (harmless) and **pops after 5 seconds**.
 
-One raygun shot takes down Norg or a Grey.
-Some bonus gems on high ledges can only be reached with the big pogo bounce.
+One raygun shot takes down Nrog or a Grey.
+Some bonus gems on high ledges are easiest with the pogo stick.
+
+## Mr. Kcops tags along
+The dog follows Billy through every level. Nothing can hurt him, and he never takes a hit for Billy (Billy is not thrilled about this, and says so).
+He marks walls, spikes, the EXIT and the occasional alien, and leaves piles behind. An alien that steps in a pile gets it stuck to its feet and sometimes skids, and a skidding alien cannot turn at an edge, so now and then one slides right off a cliff.
+
+## The rescue (end of level 1)
+Past the level 1 exit is a dark room: **Lt. Ohura** is tied to a chair while **Mr. Sregor** sings at her, and his song floats out as cloud bubbles.
+Stand near her chair so Mr. Kcops can chew the ropes, and pop the bubbles with the raygun (unlimited ammo here). A bubble that hits Billy traps him in it for a moment and undoes some of the chewing, but never costs a life.
+
+## Pogo
+The pogo stick bounces higher than a jump all the time. Hold JUMP as you land for a MEGA bounce.
