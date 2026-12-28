@@ -21,7 +21,7 @@ The game has on-screen touch controls (run pad, JUMP, FIRE, POGO, a drop-down ar
 After the story you land on a **Choose Your Level** screen: pick Level 1 (Moon Base Alpha), 2 (Crystal Caverns) or 3 (Sky Fortress) with Left/Right + Enter, or press 1, 2 or 3. On the title screen, press **L** to go straight to that screen. Finishing a level continues to the next one.
 
 ## Sound
-Every track is synthesized in the browser (no audio files): a theme for the title and level select, one for the crawl, the bridge (with an alarm version), the moon, the walk-off, and a different tune for each of the 3 levels. Plus sound effects for jumping, pogo, shooting, landing, footsteps, enemy hops, hits, gems, and more. Press M to mute.
+Every track is synthesized in the browser (no audio files): a theme for the title and level select, one for the crawl, the bridge (with an alarm version), the moon, the walk-off, and a different tune for each of the 3 levels, and every level ends by going through a door into a dark room to rescue somebody. Plus sound effects for jumping, pogo, shooting, landing, footsteps, enemy hops, hits, gems, and more. Press M to mute.
 
 ## Controls
 | Key | Action |
@@ -35,7 +35,7 @@ Every track is synthesized in the browser (no audio files): a theme for the titl
 
 **Billy** is a little kid in an oversized silver Detroit Lions helmet (to protect his delicate brain), a Honolulu-blue jersey and silver pants.
 
-3 levels. Gems = 100 pts, extra life every 2000 pts. Spikes, pits and aliens cost a life.
+3 levels, and every level ends by going through a door into a dark room to rescue somebody. Gems = 100 pts, extra life every 2000 pts. Spikes, pits and aliens cost a life.
 
 ## Enemies
 - **Nrog the Reptilian** (crested green head, big faceted eyes, toothy jaw, tan tunic): patrol the ground and turn at edges.
@@ -55,3 +55,12 @@ Stand near her chair so Mr. Kcops can chew the ropes, and pop the bubbles with t
 
 ## Pogo
 The pogo stick bounces higher than a jump all the time. Hold JUMP as you land for a MEGA bounce.
+
+## Level 2: the drive-thru
+Billy is hungry, so he stops at **McDoodle's**. The Greys ambush him in the lot, then he orders at the window, with Mr. Kcops helping ("...and then? ...and THEN?"). The order gives +1 life, +5 ammo and 500 points. After that comes the long gauntlet: spike rows, pits with stepping stones, hopping Greys, walkers and flyers, all the way to the door.
+
+## The three rescue rooms
+1. **Lt. Ohura** is tied to a chair while **Mr. Sregor** sings at her in cloud bubbles (pop them, Mr. Kcops chews the ropes).
+2. **Capt. Krik** (torn shirt, one squiggly chest hair) and **Lt. Spok** (stuck on "Live long and prosper") are in the brig; guard drones come in from the right.
+3. **Dr. Yocm** and **Mr. Yttocs** are in engineering. Faint voices from them drift through the Sky Fortress the whole level.
+Rescue rooms have unlimited ammo and never cost a life.
